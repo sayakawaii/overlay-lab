@@ -1,0 +1,3665 @@
+[
+  {
+    "hex": "00000000000000000000000008004500006ade894000401112a5c0a86402c0a86401bbb512b500560000080000000000640033330000000202000a00010286dd6000000000103afffe8000000000000000000afffe000102ff0200000000000000000000000000028500652a00000000010102000a000102",
+    "layers": [
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 0,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 6,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 12,
+            "value": "0x0800"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 0
+      },
+      {
+        "fields": [
+          {
+            "description": "high nibble",
+            "length": 1,
+            "name": "Version",
+            "offset": 14,
+            "value": "4"
+          },
+          {
+            "description": "low nibble",
+            "length": 1,
+            "name": "IHL",
+            "offset": 14,
+            "value": "5"
+          },
+          {
+            "length": 2,
+            "name": "TotalLength",
+            "offset": 16,
+            "value": "106"
+          },
+          {
+            "length": 1,
+            "name": "TTL",
+            "offset": 22,
+            "value": "64"
+          },
+          {
+            "length": 1,
+            "name": "Protocol",
+            "offset": 23,
+            "value": "17"
+          },
+          {
+            "length": 4,
+            "name": "SrcIP",
+            "offset": 26,
+            "value": "192.168.100.2"
+          },
+          {
+            "length": 4,
+            "name": "DstIP",
+            "offset": 30,
+            "value": "192.168.100.1"
+          }
+        ],
+        "length": 20,
+        "name": "IPv4",
+        "offset": 14
+      },
+      {
+        "fields": [
+          {
+            "description": "ECMP entropy",
+            "length": 2,
+            "name": "SrcPort",
+            "offset": 34,
+            "value": "48053"
+          },
+          {
+            "description": "4789 = VXLAN",
+            "length": 2,
+            "name": "DstPort",
+            "offset": 36,
+            "value": "4789"
+          },
+          {
+            "length": 2,
+            "name": "Length",
+            "offset": 38,
+            "value": "86"
+          },
+          {
+            "length": 2,
+            "name": "Checksum",
+            "offset": 40,
+            "value": "0x0000"
+          }
+        ],
+        "length": 8,
+        "name": "UDP",
+        "offset": 34
+      },
+      {
+        "fields": [
+          {
+            "description": "I flag (bit 3) = VNI valid (RFC 7348)",
+            "length": 1,
+            "name": "Flags",
+            "offset": 42,
+            "value": "0x08"
+          },
+          {
+            "description": "Must be zero",
+            "length": 3,
+            "name": "Reserved",
+            "offset": 43,
+            "value": "0"
+          },
+          {
+            "description": "24-bit VXLAN Network Identifier",
+            "length": 3,
+            "name": "VNI",
+            "offset": 46,
+            "value": "100"
+          },
+          {
+            "description": "Must be zero",
+            "length": 1,
+            "name": "Reserved2",
+            "offset": 49,
+            "value": "0"
+          }
+        ],
+        "length": 8,
+        "name": "VXLAN",
+        "offset": 42
+      },
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 50,
+            "value": "33:33:00:00:00:02"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 56,
+            "value": "02:00:0a:00:01:02"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 62,
+            "value": "0x86dd"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 50
+      },
+      {
+        "fields": null,
+        "length": 40,
+        "name": "IPv6",
+        "offset": 64
+      },
+      {
+        "fields": null,
+        "length": 4,
+        "name": "ICMPv6",
+        "offset": 104
+      },
+      {
+        "fields": null,
+        "length": 0,
+        "name": "ICMPv6RouterSolicitation",
+        "offset": 108
+      }
+    ],
+    "length": 120,
+    "source": "pcap:verify-vxlan.pcap",
+    "summary": "VXLAN VNI=100 192.168.100.2\u2192192.168.100.1",
+    "timestamp": "2026-08-06T09:13:16.234922Z",
+    "vni": 100
+  },
+  {
+    "hex": "00000000000000000000000008004500008691a6400040115f6cc0a86401c0a86402b07912b500720000080000000000640002000a00010202000a000101080045000054367240004001f0340a0000010a0000020800ddea86ed00012c50746a000000002f99040000000000101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f3031323334353637",
+    "layers": [
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 0,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 6,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 12,
+            "value": "0x0800"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 0
+      },
+      {
+        "fields": [
+          {
+            "description": "high nibble",
+            "length": 1,
+            "name": "Version",
+            "offset": 14,
+            "value": "4"
+          },
+          {
+            "description": "low nibble",
+            "length": 1,
+            "name": "IHL",
+            "offset": 14,
+            "value": "5"
+          },
+          {
+            "length": 2,
+            "name": "TotalLength",
+            "offset": 16,
+            "value": "134"
+          },
+          {
+            "length": 1,
+            "name": "TTL",
+            "offset": 22,
+            "value": "64"
+          },
+          {
+            "length": 1,
+            "name": "Protocol",
+            "offset": 23,
+            "value": "17"
+          },
+          {
+            "length": 4,
+            "name": "SrcIP",
+            "offset": 26,
+            "value": "192.168.100.1"
+          },
+          {
+            "length": 4,
+            "name": "DstIP",
+            "offset": 30,
+            "value": "192.168.100.2"
+          }
+        ],
+        "length": 20,
+        "name": "IPv4",
+        "offset": 14
+      },
+      {
+        "fields": [
+          {
+            "description": "ECMP entropy",
+            "length": 2,
+            "name": "SrcPort",
+            "offset": 34,
+            "value": "45177"
+          },
+          {
+            "description": "4789 = VXLAN",
+            "length": 2,
+            "name": "DstPort",
+            "offset": 36,
+            "value": "4789"
+          },
+          {
+            "length": 2,
+            "name": "Length",
+            "offset": 38,
+            "value": "114"
+          },
+          {
+            "length": 2,
+            "name": "Checksum",
+            "offset": 40,
+            "value": "0x0000"
+          }
+        ],
+        "length": 8,
+        "name": "UDP",
+        "offset": 34
+      },
+      {
+        "fields": [
+          {
+            "description": "I flag (bit 3) = VNI valid (RFC 7348)",
+            "length": 1,
+            "name": "Flags",
+            "offset": 42,
+            "value": "0x08"
+          },
+          {
+            "description": "Must be zero",
+            "length": 3,
+            "name": "Reserved",
+            "offset": 43,
+            "value": "0"
+          },
+          {
+            "description": "24-bit VXLAN Network Identifier",
+            "length": 3,
+            "name": "VNI",
+            "offset": 46,
+            "value": "100"
+          },
+          {
+            "description": "Must be zero",
+            "length": 1,
+            "name": "Reserved2",
+            "offset": 49,
+            "value": "0"
+          }
+        ],
+        "length": 8,
+        "name": "VXLAN",
+        "offset": 42
+      },
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 50,
+            "value": "02:00:0a:00:01:02"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 56,
+            "value": "02:00:0a:00:01:01"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 62,
+            "value": "0x0800"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 50
+      },
+      {
+        "fields": [
+          {
+            "description": "high nibble",
+            "length": 1,
+            "name": "Version",
+            "offset": 64,
+            "value": "4"
+          },
+          {
+            "description": "low nibble",
+            "length": 1,
+            "name": "IHL",
+            "offset": 64,
+            "value": "5"
+          },
+          {
+            "length": 2,
+            "name": "TotalLength",
+            "offset": 66,
+            "value": "84"
+          },
+          {
+            "length": 1,
+            "name": "TTL",
+            "offset": 72,
+            "value": "64"
+          },
+          {
+            "length": 1,
+            "name": "Protocol",
+            "offset": 73,
+            "value": "1"
+          },
+          {
+            "length": 4,
+            "name": "SrcIP",
+            "offset": 76,
+            "value": "10.0.0.1"
+          },
+          {
+            "length": 4,
+            "name": "DstIP",
+            "offset": 80,
+            "value": "10.0.0.2"
+          }
+        ],
+        "length": 20,
+        "name": "IPv4",
+        "offset": 64
+      },
+      {
+        "fields": [
+          {
+            "description": "ICMP type",
+            "length": 1,
+            "name": "Type",
+            "offset": 84,
+            "value": "8"
+          },
+          {
+            "length": 1,
+            "name": "Code",
+            "offset": 85,
+            "value": "0"
+          }
+        ],
+        "length": 8,
+        "name": "ICMPv4",
+        "offset": 84
+      },
+      {
+        "fields": null,
+        "length": 56,
+        "name": "Payload",
+        "offset": 92
+      }
+    ],
+    "length": 148,
+    "source": "pcap:verify-vxlan.pcap",
+    "summary": "VXLAN VNI=100 192.168.100.1\u2192192.168.100.2 ICMP 8",
+    "timestamp": "2026-08-06T09:13:16.301584Z",
+    "vni": 100
+  },
+  {
+    "hex": "000000000000000000000000080045000086de9640004011127cc0a86402c0a86401b07912b500720000080000000000640002000a00010102000a000102080045000054411b00004001258c0a0000020a0000010000e5ea86ed00012c50746a000000002f99040000000000101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f3031323334353637",
+    "layers": [
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 0,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 6,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 12,
+            "value": "0x0800"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 0
+      },
+      {
+        "fields": [
+          {
+            "description": "high nibble",
+            "length": 1,
+            "name": "Version",
+            "offset": 14,
+            "value": "4"
+          },
+          {
+            "description": "low nibble",
+            "length": 1,
+            "name": "IHL",
+            "offset": 14,
+            "value": "5"
+          },
+          {
+            "length": 2,
+            "name": "TotalLength",
+            "offset": 16,
+            "value": "134"
+          },
+          {
+            "length": 1,
+            "name": "TTL",
+            "offset": 22,
+            "value": "64"
+          },
+          {
+            "length": 1,
+            "name": "Protocol",
+            "offset": 23,
+            "value": "17"
+          },
+          {
+            "length": 4,
+            "name": "SrcIP",
+            "offset": 26,
+            "value": "192.168.100.2"
+          },
+          {
+            "length": 4,
+            "name": "DstIP",
+            "offset": 30,
+            "value": "192.168.100.1"
+          }
+        ],
+        "length": 20,
+        "name": "IPv4",
+        "offset": 14
+      },
+      {
+        "fields": [
+          {
+            "description": "ECMP entropy",
+            "length": 2,
+            "name": "SrcPort",
+            "offset": 34,
+            "value": "45177"
+          },
+          {
+            "description": "4789 = VXLAN",
+            "length": 2,
+            "name": "DstPort",
+            "offset": 36,
+            "value": "4789"
+          },
+          {
+            "length": 2,
+            "name": "Length",
+            "offset": 38,
+            "value": "114"
+          },
+          {
+            "length": 2,
+            "name": "Checksum",
+            "offset": 40,
+            "value": "0x0000"
+          }
+        ],
+        "length": 8,
+        "name": "UDP",
+        "offset": 34
+      },
+      {
+        "fields": [
+          {
+            "description": "I flag (bit 3) = VNI valid (RFC 7348)",
+            "length": 1,
+            "name": "Flags",
+            "offset": 42,
+            "value": "0x08"
+          },
+          {
+            "description": "Must be zero",
+            "length": 3,
+            "name": "Reserved",
+            "offset": 43,
+            "value": "0"
+          },
+          {
+            "description": "24-bit VXLAN Network Identifier",
+            "length": 3,
+            "name": "VNI",
+            "offset": 46,
+            "value": "100"
+          },
+          {
+            "description": "Must be zero",
+            "length": 1,
+            "name": "Reserved2",
+            "offset": 49,
+            "value": "0"
+          }
+        ],
+        "length": 8,
+        "name": "VXLAN",
+        "offset": 42
+      },
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 50,
+            "value": "02:00:0a:00:01:01"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 56,
+            "value": "02:00:0a:00:01:02"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 62,
+            "value": "0x0800"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 50
+      },
+      {
+        "fields": [
+          {
+            "description": "high nibble",
+            "length": 1,
+            "name": "Version",
+            "offset": 64,
+            "value": "4"
+          },
+          {
+            "description": "low nibble",
+            "length": 1,
+            "name": "IHL",
+            "offset": 64,
+            "value": "5"
+          },
+          {
+            "length": 2,
+            "name": "TotalLength",
+            "offset": 66,
+            "value": "84"
+          },
+          {
+            "length": 1,
+            "name": "TTL",
+            "offset": 72,
+            "value": "64"
+          },
+          {
+            "length": 1,
+            "name": "Protocol",
+            "offset": 73,
+            "value": "1"
+          },
+          {
+            "length": 4,
+            "name": "SrcIP",
+            "offset": 76,
+            "value": "10.0.0.2"
+          },
+          {
+            "length": 4,
+            "name": "DstIP",
+            "offset": 80,
+            "value": "10.0.0.1"
+          }
+        ],
+        "length": 20,
+        "name": "IPv4",
+        "offset": 64
+      },
+      {
+        "fields": [
+          {
+            "description": "ICMP type",
+            "length": 1,
+            "name": "Type",
+            "offset": 84,
+            "value": "0"
+          },
+          {
+            "length": 1,
+            "name": "Code",
+            "offset": 85,
+            "value": "0"
+          }
+        ],
+        "length": 8,
+        "name": "ICMPv4",
+        "offset": 84
+      },
+      {
+        "fields": null,
+        "length": 56,
+        "name": "Payload",
+        "offset": 92
+      }
+    ],
+    "length": 148,
+    "source": "pcap:verify-vxlan.pcap",
+    "summary": "VXLAN VNI=100 192.168.100.2\u2192192.168.100.1 ICMP 0",
+    "timestamp": "2026-08-06T09:13:16.301815Z",
+    "vni": 100
+  },
+  {
+    "hex": "00000000000000000000000008004500008691c9400040115f49c0a86401c0a86402b07912b500720000080000000000640002000a00010202000a000101080045000054368a40004001f01c0a0000010a0000020800aed786ed00022c50746a000000005bab070000000000101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f3031323334353637",
+    "layers": [
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 0,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 6,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 12,
+            "value": "0x0800"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 0
+      },
+      {
+        "fields": [
+          {
+            "description": "high nibble",
+            "length": 1,
+            "name": "Version",
+            "offset": 14,
+            "value": "4"
+          },
+          {
+            "description": "low nibble",
+            "length": 1,
+            "name": "IHL",
+            "offset": 14,
+            "value": "5"
+          },
+          {
+            "length": 2,
+            "name": "TotalLength",
+            "offset": 16,
+            "value": "134"
+          },
+          {
+            "length": 1,
+            "name": "TTL",
+            "offset": 22,
+            "value": "64"
+          },
+          {
+            "length": 1,
+            "name": "Protocol",
+            "offset": 23,
+            "value": "17"
+          },
+          {
+            "length": 4,
+            "name": "SrcIP",
+            "offset": 26,
+            "value": "192.168.100.1"
+          },
+          {
+            "length": 4,
+            "name": "DstIP",
+            "offset": 30,
+            "value": "192.168.100.2"
+          }
+        ],
+        "length": 20,
+        "name": "IPv4",
+        "offset": 14
+      },
+      {
+        "fields": [
+          {
+            "description": "ECMP entropy",
+            "length": 2,
+            "name": "SrcPort",
+            "offset": 34,
+            "value": "45177"
+          },
+          {
+            "description": "4789 = VXLAN",
+            "length": 2,
+            "name": "DstPort",
+            "offset": 36,
+            "value": "4789"
+          },
+          {
+            "length": 2,
+            "name": "Length",
+            "offset": 38,
+            "value": "114"
+          },
+          {
+            "length": 2,
+            "name": "Checksum",
+            "offset": 40,
+            "value": "0x0000"
+          }
+        ],
+        "length": 8,
+        "name": "UDP",
+        "offset": 34
+      },
+      {
+        "fields": [
+          {
+            "description": "I flag (bit 3) = VNI valid (RFC 7348)",
+            "length": 1,
+            "name": "Flags",
+            "offset": 42,
+            "value": "0x08"
+          },
+          {
+            "description": "Must be zero",
+            "length": 3,
+            "name": "Reserved",
+            "offset": 43,
+            "value": "0"
+          },
+          {
+            "description": "24-bit VXLAN Network Identifier",
+            "length": 3,
+            "name": "VNI",
+            "offset": 46,
+            "value": "100"
+          },
+          {
+            "description": "Must be zero",
+            "length": 1,
+            "name": "Reserved2",
+            "offset": 49,
+            "value": "0"
+          }
+        ],
+        "length": 8,
+        "name": "VXLAN",
+        "offset": 42
+      },
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 50,
+            "value": "02:00:0a:00:01:02"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 56,
+            "value": "02:00:0a:00:01:01"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 62,
+            "value": "0x0800"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 50
+      },
+      {
+        "fields": [
+          {
+            "description": "high nibble",
+            "length": 1,
+            "name": "Version",
+            "offset": 64,
+            "value": "4"
+          },
+          {
+            "description": "low nibble",
+            "length": 1,
+            "name": "IHL",
+            "offset": 64,
+            "value": "5"
+          },
+          {
+            "length": 2,
+            "name": "TotalLength",
+            "offset": 66,
+            "value": "84"
+          },
+          {
+            "length": 1,
+            "name": "TTL",
+            "offset": 72,
+            "value": "64"
+          },
+          {
+            "length": 1,
+            "name": "Protocol",
+            "offset": 73,
+            "value": "1"
+          },
+          {
+            "length": 4,
+            "name": "SrcIP",
+            "offset": 76,
+            "value": "10.0.0.1"
+          },
+          {
+            "length": 4,
+            "name": "DstIP",
+            "offset": 80,
+            "value": "10.0.0.2"
+          }
+        ],
+        "length": 20,
+        "name": "IPv4",
+        "offset": 64
+      },
+      {
+        "fields": [
+          {
+            "description": "ICMP type",
+            "length": 1,
+            "name": "Type",
+            "offset": 84,
+            "value": "8"
+          },
+          {
+            "length": 1,
+            "name": "Code",
+            "offset": 85,
+            "value": "0"
+          }
+        ],
+        "length": 8,
+        "name": "ICMPv4",
+        "offset": 84
+      },
+      {
+        "fields": null,
+        "length": 56,
+        "name": "Payload",
+        "offset": 92
+      }
+    ],
+    "length": 148,
+    "source": "pcap:verify-vxlan.pcap",
+    "summary": "VXLAN VNI=100 192.168.100.1\u2192192.168.100.2 ICMP 8",
+    "timestamp": "2026-08-06T09:13:16.502907Z",
+    "vni": 100
+  },
+  {
+    "hex": "000000000000000000000000080045000086deb540004011125dc0a86402c0a86401b07912b500720000080000000000640002000a00010102000a000102080045000054413f0000400125680a0000020a0000010000b6d786ed00022c50746a000000005bab070000000000101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f3031323334353637",
+    "layers": [
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 0,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 6,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 12,
+            "value": "0x0800"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 0
+      },
+      {
+        "fields": [
+          {
+            "description": "high nibble",
+            "length": 1,
+            "name": "Version",
+            "offset": 14,
+            "value": "4"
+          },
+          {
+            "description": "low nibble",
+            "length": 1,
+            "name": "IHL",
+            "offset": 14,
+            "value": "5"
+          },
+          {
+            "length": 2,
+            "name": "TotalLength",
+            "offset": 16,
+            "value": "134"
+          },
+          {
+            "length": 1,
+            "name": "TTL",
+            "offset": 22,
+            "value": "64"
+          },
+          {
+            "length": 1,
+            "name": "Protocol",
+            "offset": 23,
+            "value": "17"
+          },
+          {
+            "length": 4,
+            "name": "SrcIP",
+            "offset": 26,
+            "value": "192.168.100.2"
+          },
+          {
+            "length": 4,
+            "name": "DstIP",
+            "offset": 30,
+            "value": "192.168.100.1"
+          }
+        ],
+        "length": 20,
+        "name": "IPv4",
+        "offset": 14
+      },
+      {
+        "fields": [
+          {
+            "description": "ECMP entropy",
+            "length": 2,
+            "name": "SrcPort",
+            "offset": 34,
+            "value": "45177"
+          },
+          {
+            "description": "4789 = VXLAN",
+            "length": 2,
+            "name": "DstPort",
+            "offset": 36,
+            "value": "4789"
+          },
+          {
+            "length": 2,
+            "name": "Length",
+            "offset": 38,
+            "value": "114"
+          },
+          {
+            "length": 2,
+            "name": "Checksum",
+            "offset": 40,
+            "value": "0x0000"
+          }
+        ],
+        "length": 8,
+        "name": "UDP",
+        "offset": 34
+      },
+      {
+        "fields": [
+          {
+            "description": "I flag (bit 3) = VNI valid (RFC 7348)",
+            "length": 1,
+            "name": "Flags",
+            "offset": 42,
+            "value": "0x08"
+          },
+          {
+            "description": "Must be zero",
+            "length": 3,
+            "name": "Reserved",
+            "offset": 43,
+            "value": "0"
+          },
+          {
+            "description": "24-bit VXLAN Network Identifier",
+            "length": 3,
+            "name": "VNI",
+            "offset": 46,
+            "value": "100"
+          },
+          {
+            "description": "Must be zero",
+            "length": 1,
+            "name": "Reserved2",
+            "offset": 49,
+            "value": "0"
+          }
+        ],
+        "length": 8,
+        "name": "VXLAN",
+        "offset": 42
+      },
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 50,
+            "value": "02:00:0a:00:01:01"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 56,
+            "value": "02:00:0a:00:01:02"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 62,
+            "value": "0x0800"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 50
+      },
+      {
+        "fields": [
+          {
+            "description": "high nibble",
+            "length": 1,
+            "name": "Version",
+            "offset": 64,
+            "value": "4"
+          },
+          {
+            "description": "low nibble",
+            "length": 1,
+            "name": "IHL",
+            "offset": 64,
+            "value": "5"
+          },
+          {
+            "length": 2,
+            "name": "TotalLength",
+            "offset": 66,
+            "value": "84"
+          },
+          {
+            "length": 1,
+            "name": "TTL",
+            "offset": 72,
+            "value": "64"
+          },
+          {
+            "length": 1,
+            "name": "Protocol",
+            "offset": 73,
+            "value": "1"
+          },
+          {
+            "length": 4,
+            "name": "SrcIP",
+            "offset": 76,
+            "value": "10.0.0.2"
+          },
+          {
+            "length": 4,
+            "name": "DstIP",
+            "offset": 80,
+            "value": "10.0.0.1"
+          }
+        ],
+        "length": 20,
+        "name": "IPv4",
+        "offset": 64
+      },
+      {
+        "fields": [
+          {
+            "description": "ICMP type",
+            "length": 1,
+            "name": "Type",
+            "offset": 84,
+            "value": "0"
+          },
+          {
+            "length": 1,
+            "name": "Code",
+            "offset": 85,
+            "value": "0"
+          }
+        ],
+        "length": 8,
+        "name": "ICMPv4",
+        "offset": 84
+      },
+      {
+        "fields": null,
+        "length": 56,
+        "name": "Payload",
+        "offset": 92
+      }
+    ],
+    "length": 148,
+    "source": "pcap:verify-vxlan.pcap",
+    "summary": "VXLAN VNI=100 192.168.100.2\u2192192.168.100.1 ICMP 0",
+    "timestamp": "2026-08-06T09:13:16.50327Z",
+    "vni": 100
+  },
+  {
+    "hex": "00000000000000000000000008004500008691e5400040115f2dc0a86401c0a86402b07912b500720000080000000000640002000a00010202000a00010108004500005436a340004001f0030a0000010a000002080026ba86ed00032c50746a00000000e0c70a0000000000101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f3031323334353637",
+    "layers": [
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 0,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 6,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 12,
+            "value": "0x0800"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 0
+      },
+      {
+        "fields": [
+          {
+            "description": "high nibble",
+            "length": 1,
+            "name": "Version",
+            "offset": 14,
+            "value": "4"
+          },
+          {
+            "description": "low nibble",
+            "length": 1,
+            "name": "IHL",
+            "offset": 14,
+            "value": "5"
+          },
+          {
+            "length": 2,
+            "name": "TotalLength",
+            "offset": 16,
+            "value": "134"
+          },
+          {
+            "length": 1,
+            "name": "TTL",
+            "offset": 22,
+            "value": "64"
+          },
+          {
+            "length": 1,
+            "name": "Protocol",
+            "offset": 23,
+            "value": "17"
+          },
+          {
+            "length": 4,
+            "name": "SrcIP",
+            "offset": 26,
+            "value": "192.168.100.1"
+          },
+          {
+            "length": 4,
+            "name": "DstIP",
+            "offset": 30,
+            "value": "192.168.100.2"
+          }
+        ],
+        "length": 20,
+        "name": "IPv4",
+        "offset": 14
+      },
+      {
+        "fields": [
+          {
+            "description": "ECMP entropy",
+            "length": 2,
+            "name": "SrcPort",
+            "offset": 34,
+            "value": "45177"
+          },
+          {
+            "description": "4789 = VXLAN",
+            "length": 2,
+            "name": "DstPort",
+            "offset": 36,
+            "value": "4789"
+          },
+          {
+            "length": 2,
+            "name": "Length",
+            "offset": 38,
+            "value": "114"
+          },
+          {
+            "length": 2,
+            "name": "Checksum",
+            "offset": 40,
+            "value": "0x0000"
+          }
+        ],
+        "length": 8,
+        "name": "UDP",
+        "offset": 34
+      },
+      {
+        "fields": [
+          {
+            "description": "I flag (bit 3) = VNI valid (RFC 7348)",
+            "length": 1,
+            "name": "Flags",
+            "offset": 42,
+            "value": "0x08"
+          },
+          {
+            "description": "Must be zero",
+            "length": 3,
+            "name": "Reserved",
+            "offset": 43,
+            "value": "0"
+          },
+          {
+            "description": "24-bit VXLAN Network Identifier",
+            "length": 3,
+            "name": "VNI",
+            "offset": 46,
+            "value": "100"
+          },
+          {
+            "description": "Must be zero",
+            "length": 1,
+            "name": "Reserved2",
+            "offset": 49,
+            "value": "0"
+          }
+        ],
+        "length": 8,
+        "name": "VXLAN",
+        "offset": 42
+      },
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 50,
+            "value": "02:00:0a:00:01:02"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 56,
+            "value": "02:00:0a:00:01:01"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 62,
+            "value": "0x0800"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 50
+      },
+      {
+        "fields": [
+          {
+            "description": "high nibble",
+            "length": 1,
+            "name": "Version",
+            "offset": 64,
+            "value": "4"
+          },
+          {
+            "description": "low nibble",
+            "length": 1,
+            "name": "IHL",
+            "offset": 64,
+            "value": "5"
+          },
+          {
+            "length": 2,
+            "name": "TotalLength",
+            "offset": 66,
+            "value": "84"
+          },
+          {
+            "length": 1,
+            "name": "TTL",
+            "offset": 72,
+            "value": "64"
+          },
+          {
+            "length": 1,
+            "name": "Protocol",
+            "offset": 73,
+            "value": "1"
+          },
+          {
+            "length": 4,
+            "name": "SrcIP",
+            "offset": 76,
+            "value": "10.0.0.1"
+          },
+          {
+            "length": 4,
+            "name": "DstIP",
+            "offset": 80,
+            "value": "10.0.0.2"
+          }
+        ],
+        "length": 20,
+        "name": "IPv4",
+        "offset": 64
+      },
+      {
+        "fields": [
+          {
+            "description": "ICMP type",
+            "length": 1,
+            "name": "Type",
+            "offset": 84,
+            "value": "8"
+          },
+          {
+            "length": 1,
+            "name": "Code",
+            "offset": 85,
+            "value": "0"
+          }
+        ],
+        "length": 8,
+        "name": "ICMPv4",
+        "offset": 84
+      },
+      {
+        "fields": null,
+        "length": 56,
+        "name": "Payload",
+        "offset": 92
+      }
+    ],
+    "length": 148,
+    "source": "pcap:verify-vxlan.pcap",
+    "summary": "VXLAN VNI=100 192.168.100.1\u2192192.168.100.2 ICMP 8",
+    "timestamp": "2026-08-06T09:13:16.706784Z",
+    "vni": 100
+  },
+  {
+    "hex": "000000000000000000000000080045000086dece400040111244c0a86402c0a86401b07912b500720000080000000000640002000a00010102000a00010208004500005441570000400125500a0000020a00000100002eba86ed00032c50746a00000000e0c70a0000000000101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f3031323334353637",
+    "layers": [
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 0,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 6,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 12,
+            "value": "0x0800"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 0
+      },
+      {
+        "fields": [
+          {
+            "description": "high nibble",
+            "length": 1,
+            "name": "Version",
+            "offset": 14,
+            "value": "4"
+          },
+          {
+            "description": "low nibble",
+            "length": 1,
+            "name": "IHL",
+            "offset": 14,
+            "value": "5"
+          },
+          {
+            "length": 2,
+            "name": "TotalLength",
+            "offset": 16,
+            "value": "134"
+          },
+          {
+            "length": 1,
+            "name": "TTL",
+            "offset": 22,
+            "value": "64"
+          },
+          {
+            "length": 1,
+            "name": "Protocol",
+            "offset": 23,
+            "value": "17"
+          },
+          {
+            "length": 4,
+            "name": "SrcIP",
+            "offset": 26,
+            "value": "192.168.100.2"
+          },
+          {
+            "length": 4,
+            "name": "DstIP",
+            "offset": 30,
+            "value": "192.168.100.1"
+          }
+        ],
+        "length": 20,
+        "name": "IPv4",
+        "offset": 14
+      },
+      {
+        "fields": [
+          {
+            "description": "ECMP entropy",
+            "length": 2,
+            "name": "SrcPort",
+            "offset": 34,
+            "value": "45177"
+          },
+          {
+            "description": "4789 = VXLAN",
+            "length": 2,
+            "name": "DstPort",
+            "offset": 36,
+            "value": "4789"
+          },
+          {
+            "length": 2,
+            "name": "Length",
+            "offset": 38,
+            "value": "114"
+          },
+          {
+            "length": 2,
+            "name": "Checksum",
+            "offset": 40,
+            "value": "0x0000"
+          }
+        ],
+        "length": 8,
+        "name": "UDP",
+        "offset": 34
+      },
+      {
+        "fields": [
+          {
+            "description": "I flag (bit 3) = VNI valid (RFC 7348)",
+            "length": 1,
+            "name": "Flags",
+            "offset": 42,
+            "value": "0x08"
+          },
+          {
+            "description": "Must be zero",
+            "length": 3,
+            "name": "Reserved",
+            "offset": 43,
+            "value": "0"
+          },
+          {
+            "description": "24-bit VXLAN Network Identifier",
+            "length": 3,
+            "name": "VNI",
+            "offset": 46,
+            "value": "100"
+          },
+          {
+            "description": "Must be zero",
+            "length": 1,
+            "name": "Reserved2",
+            "offset": 49,
+            "value": "0"
+          }
+        ],
+        "length": 8,
+        "name": "VXLAN",
+        "offset": 42
+      },
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 50,
+            "value": "02:00:0a:00:01:01"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 56,
+            "value": "02:00:0a:00:01:02"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 62,
+            "value": "0x0800"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 50
+      },
+      {
+        "fields": [
+          {
+            "description": "high nibble",
+            "length": 1,
+            "name": "Version",
+            "offset": 64,
+            "value": "4"
+          },
+          {
+            "description": "low nibble",
+            "length": 1,
+            "name": "IHL",
+            "offset": 64,
+            "value": "5"
+          },
+          {
+            "length": 2,
+            "name": "TotalLength",
+            "offset": 66,
+            "value": "84"
+          },
+          {
+            "length": 1,
+            "name": "TTL",
+            "offset": 72,
+            "value": "64"
+          },
+          {
+            "length": 1,
+            "name": "Protocol",
+            "offset": 73,
+            "value": "1"
+          },
+          {
+            "length": 4,
+            "name": "SrcIP",
+            "offset": 76,
+            "value": "10.0.0.2"
+          },
+          {
+            "length": 4,
+            "name": "DstIP",
+            "offset": 80,
+            "value": "10.0.0.1"
+          }
+        ],
+        "length": 20,
+        "name": "IPv4",
+        "offset": 64
+      },
+      {
+        "fields": [
+          {
+            "description": "ICMP type",
+            "length": 1,
+            "name": "Type",
+            "offset": 84,
+            "value": "0"
+          },
+          {
+            "length": 1,
+            "name": "Code",
+            "offset": 85,
+            "value": "0"
+          }
+        ],
+        "length": 8,
+        "name": "ICMPv4",
+        "offset": 84
+      },
+      {
+        "fields": null,
+        "length": 56,
+        "name": "Payload",
+        "offset": 92
+      }
+    ],
+    "length": 148,
+    "source": "pcap:verify-vxlan.pcap",
+    "summary": "VXLAN VNI=100 192.168.100.2\u2192192.168.100.1 ICMP 0",
+    "timestamp": "2026-08-06T09:13:16.707036Z",
+    "vni": 100
+  },
+  {
+    "hex": "00000000000000000000000008004500006a91e7400040115f47c0a86401c0a86402b32412b500560000080000000000c80033330000000202000b00010186dd6000000000103afffe8000000000000000000bfffe000101ff0200000000000000000000000000028500632c00000000010102000b000101",
+    "layers": [
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 0,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 6,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 12,
+            "value": "0x0800"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 0
+      },
+      {
+        "fields": [
+          {
+            "description": "high nibble",
+            "length": 1,
+            "name": "Version",
+            "offset": 14,
+            "value": "4"
+          },
+          {
+            "description": "low nibble",
+            "length": 1,
+            "name": "IHL",
+            "offset": 14,
+            "value": "5"
+          },
+          {
+            "length": 2,
+            "name": "TotalLength",
+            "offset": 16,
+            "value": "106"
+          },
+          {
+            "length": 1,
+            "name": "TTL",
+            "offset": 22,
+            "value": "64"
+          },
+          {
+            "length": 1,
+            "name": "Protocol",
+            "offset": 23,
+            "value": "17"
+          },
+          {
+            "length": 4,
+            "name": "SrcIP",
+            "offset": 26,
+            "value": "192.168.100.1"
+          },
+          {
+            "length": 4,
+            "name": "DstIP",
+            "offset": 30,
+            "value": "192.168.100.2"
+          }
+        ],
+        "length": 20,
+        "name": "IPv4",
+        "offset": 14
+      },
+      {
+        "fields": [
+          {
+            "description": "ECMP entropy",
+            "length": 2,
+            "name": "SrcPort",
+            "offset": 34,
+            "value": "45860"
+          },
+          {
+            "description": "4789 = VXLAN",
+            "length": 2,
+            "name": "DstPort",
+            "offset": 36,
+            "value": "4789"
+          },
+          {
+            "length": 2,
+            "name": "Length",
+            "offset": 38,
+            "value": "86"
+          },
+          {
+            "length": 2,
+            "name": "Checksum",
+            "offset": 40,
+            "value": "0x0000"
+          }
+        ],
+        "length": 8,
+        "name": "UDP",
+        "offset": 34
+      },
+      {
+        "fields": [
+          {
+            "description": "I flag (bit 3) = VNI valid (RFC 7348)",
+            "length": 1,
+            "name": "Flags",
+            "offset": 42,
+            "value": "0x08"
+          },
+          {
+            "description": "Must be zero",
+            "length": 3,
+            "name": "Reserved",
+            "offset": 43,
+            "value": "0"
+          },
+          {
+            "description": "24-bit VXLAN Network Identifier",
+            "length": 3,
+            "name": "VNI",
+            "offset": 46,
+            "value": "200"
+          },
+          {
+            "description": "Must be zero",
+            "length": 1,
+            "name": "Reserved2",
+            "offset": 49,
+            "value": "0"
+          }
+        ],
+        "length": 8,
+        "name": "VXLAN",
+        "offset": 42
+      },
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 50,
+            "value": "33:33:00:00:00:02"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 56,
+            "value": "02:00:0b:00:01:01"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 62,
+            "value": "0x86dd"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 50
+      },
+      {
+        "fields": null,
+        "length": 40,
+        "name": "IPv6",
+        "offset": 64
+      },
+      {
+        "fields": null,
+        "length": 4,
+        "name": "ICMPv6",
+        "offset": 104
+      },
+      {
+        "fields": null,
+        "length": 0,
+        "name": "ICMPv6RouterSolicitation",
+        "offset": 108
+      }
+    ],
+    "length": 120,
+    "source": "pcap:verify-vxlan.pcap",
+    "summary": "VXLAN VNI=200 192.168.100.1\u2192192.168.100.2",
+    "timestamp": "2026-08-06T09:13:16.747925Z",
+    "vni": 200
+  },
+  {
+    "hex": "00000000000000000000000008004500006a91e8400040115f46c0a86401c0a86402b92b12b500560000080000000000640033330000000202000a00010186dd6000000000103afffe8000000000000000000afffe000101ff0200000000000000000000000000028500652c00000000010102000a000101",
+    "layers": [
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 0,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 6,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 12,
+            "value": "0x0800"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 0
+      },
+      {
+        "fields": [
+          {
+            "description": "high nibble",
+            "length": 1,
+            "name": "Version",
+            "offset": 14,
+            "value": "4"
+          },
+          {
+            "description": "low nibble",
+            "length": 1,
+            "name": "IHL",
+            "offset": 14,
+            "value": "5"
+          },
+          {
+            "length": 2,
+            "name": "TotalLength",
+            "offset": 16,
+            "value": "106"
+          },
+          {
+            "length": 1,
+            "name": "TTL",
+            "offset": 22,
+            "value": "64"
+          },
+          {
+            "length": 1,
+            "name": "Protocol",
+            "offset": 23,
+            "value": "17"
+          },
+          {
+            "length": 4,
+            "name": "SrcIP",
+            "offset": 26,
+            "value": "192.168.100.1"
+          },
+          {
+            "length": 4,
+            "name": "DstIP",
+            "offset": 30,
+            "value": "192.168.100.2"
+          }
+        ],
+        "length": 20,
+        "name": "IPv4",
+        "offset": 14
+      },
+      {
+        "fields": [
+          {
+            "description": "ECMP entropy",
+            "length": 2,
+            "name": "SrcPort",
+            "offset": 34,
+            "value": "47403"
+          },
+          {
+            "description": "4789 = VXLAN",
+            "length": 2,
+            "name": "DstPort",
+            "offset": 36,
+            "value": "4789"
+          },
+          {
+            "length": 2,
+            "name": "Length",
+            "offset": 38,
+            "value": "86"
+          },
+          {
+            "length": 2,
+            "name": "Checksum",
+            "offset": 40,
+            "value": "0x0000"
+          }
+        ],
+        "length": 8,
+        "name": "UDP",
+        "offset": 34
+      },
+      {
+        "fields": [
+          {
+            "description": "I flag (bit 3) = VNI valid (RFC 7348)",
+            "length": 1,
+            "name": "Flags",
+            "offset": 42,
+            "value": "0x08"
+          },
+          {
+            "description": "Must be zero",
+            "length": 3,
+            "name": "Reserved",
+            "offset": 43,
+            "value": "0"
+          },
+          {
+            "description": "24-bit VXLAN Network Identifier",
+            "length": 3,
+            "name": "VNI",
+            "offset": 46,
+            "value": "100"
+          },
+          {
+            "description": "Must be zero",
+            "length": 1,
+            "name": "Reserved2",
+            "offset": 49,
+            "value": "0"
+          }
+        ],
+        "length": 8,
+        "name": "VXLAN",
+        "offset": 42
+      },
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 50,
+            "value": "33:33:00:00:00:02"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 56,
+            "value": "02:00:0a:00:01:01"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 62,
+            "value": "0x86dd"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 50
+      },
+      {
+        "fields": null,
+        "length": 40,
+        "name": "IPv6",
+        "offset": 64
+      },
+      {
+        "fields": null,
+        "length": 4,
+        "name": "ICMPv6",
+        "offset": 104
+      },
+      {
+        "fields": null,
+        "length": 0,
+        "name": "ICMPv6RouterSolicitation",
+        "offset": 108
+      }
+    ],
+    "length": 120,
+    "source": "pcap:verify-vxlan.pcap",
+    "summary": "VXLAN VNI=100 192.168.100.1\u2192192.168.100.2",
+    "timestamp": "2026-08-06T09:13:16.748273Z",
+    "vni": 100
+  },
+  {
+    "hex": "000000000000000000000000080045000086920d400040115f05c0a86401c0a86402b07912b500720000080000000000640002000a00010202000a00010108004500005436b740004001efef0a0000010a0000020800329c86ed00042c50746a00000000d1e40d0000000000101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f3031323334353637",
+    "layers": [
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 0,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 6,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 12,
+            "value": "0x0800"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 0
+      },
+      {
+        "fields": [
+          {
+            "description": "high nibble",
+            "length": 1,
+            "name": "Version",
+            "offset": 14,
+            "value": "4"
+          },
+          {
+            "description": "low nibble",
+            "length": 1,
+            "name": "IHL",
+            "offset": 14,
+            "value": "5"
+          },
+          {
+            "length": 2,
+            "name": "TotalLength",
+            "offset": 16,
+            "value": "134"
+          },
+          {
+            "length": 1,
+            "name": "TTL",
+            "offset": 22,
+            "value": "64"
+          },
+          {
+            "length": 1,
+            "name": "Protocol",
+            "offset": 23,
+            "value": "17"
+          },
+          {
+            "length": 4,
+            "name": "SrcIP",
+            "offset": 26,
+            "value": "192.168.100.1"
+          },
+          {
+            "length": 4,
+            "name": "DstIP",
+            "offset": 30,
+            "value": "192.168.100.2"
+          }
+        ],
+        "length": 20,
+        "name": "IPv4",
+        "offset": 14
+      },
+      {
+        "fields": [
+          {
+            "description": "ECMP entropy",
+            "length": 2,
+            "name": "SrcPort",
+            "offset": 34,
+            "value": "45177"
+          },
+          {
+            "description": "4789 = VXLAN",
+            "length": 2,
+            "name": "DstPort",
+            "offset": 36,
+            "value": "4789"
+          },
+          {
+            "length": 2,
+            "name": "Length",
+            "offset": 38,
+            "value": "114"
+          },
+          {
+            "length": 2,
+            "name": "Checksum",
+            "offset": 40,
+            "value": "0x0000"
+          }
+        ],
+        "length": 8,
+        "name": "UDP",
+        "offset": 34
+      },
+      {
+        "fields": [
+          {
+            "description": "I flag (bit 3) = VNI valid (RFC 7348)",
+            "length": 1,
+            "name": "Flags",
+            "offset": 42,
+            "value": "0x08"
+          },
+          {
+            "description": "Must be zero",
+            "length": 3,
+            "name": "Reserved",
+            "offset": 43,
+            "value": "0"
+          },
+          {
+            "description": "24-bit VXLAN Network Identifier",
+            "length": 3,
+            "name": "VNI",
+            "offset": 46,
+            "value": "100"
+          },
+          {
+            "description": "Must be zero",
+            "length": 1,
+            "name": "Reserved2",
+            "offset": 49,
+            "value": "0"
+          }
+        ],
+        "length": 8,
+        "name": "VXLAN",
+        "offset": 42
+      },
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 50,
+            "value": "02:00:0a:00:01:02"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 56,
+            "value": "02:00:0a:00:01:01"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 62,
+            "value": "0x0800"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 50
+      },
+      {
+        "fields": [
+          {
+            "description": "high nibble",
+            "length": 1,
+            "name": "Version",
+            "offset": 64,
+            "value": "4"
+          },
+          {
+            "description": "low nibble",
+            "length": 1,
+            "name": "IHL",
+            "offset": 64,
+            "value": "5"
+          },
+          {
+            "length": 2,
+            "name": "TotalLength",
+            "offset": 66,
+            "value": "84"
+          },
+          {
+            "length": 1,
+            "name": "TTL",
+            "offset": 72,
+            "value": "64"
+          },
+          {
+            "length": 1,
+            "name": "Protocol",
+            "offset": 73,
+            "value": "1"
+          },
+          {
+            "length": 4,
+            "name": "SrcIP",
+            "offset": 76,
+            "value": "10.0.0.1"
+          },
+          {
+            "length": 4,
+            "name": "DstIP",
+            "offset": 80,
+            "value": "10.0.0.2"
+          }
+        ],
+        "length": 20,
+        "name": "IPv4",
+        "offset": 64
+      },
+      {
+        "fields": [
+          {
+            "description": "ICMP type",
+            "length": 1,
+            "name": "Type",
+            "offset": 84,
+            "value": "8"
+          },
+          {
+            "length": 1,
+            "name": "Code",
+            "offset": 85,
+            "value": "0"
+          }
+        ],
+        "length": 8,
+        "name": "ICMPv4",
+        "offset": 84
+      },
+      {
+        "fields": null,
+        "length": 56,
+        "name": "Payload",
+        "offset": 92
+      }
+    ],
+    "length": 148,
+    "source": "pcap:verify-vxlan.pcap",
+    "summary": "VXLAN VNI=100 192.168.100.1\u2192192.168.100.2 ICMP 8",
+    "timestamp": "2026-08-06T09:13:16.910937Z",
+    "vni": 100
+  },
+  {
+    "hex": "000000000000000000000000080045000086dee0400040111232c0a86402c0a86401b07912b500720000080000000000640002000a00010102000a000102080045000054415e0000400125490a0000020a00000100003a9c86ed00042c50746a00000000d1e40d0000000000101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f3031323334353637",
+    "layers": [
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 0,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 6,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 12,
+            "value": "0x0800"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 0
+      },
+      {
+        "fields": [
+          {
+            "description": "high nibble",
+            "length": 1,
+            "name": "Version",
+            "offset": 14,
+            "value": "4"
+          },
+          {
+            "description": "low nibble",
+            "length": 1,
+            "name": "IHL",
+            "offset": 14,
+            "value": "5"
+          },
+          {
+            "length": 2,
+            "name": "TotalLength",
+            "offset": 16,
+            "value": "134"
+          },
+          {
+            "length": 1,
+            "name": "TTL",
+            "offset": 22,
+            "value": "64"
+          },
+          {
+            "length": 1,
+            "name": "Protocol",
+            "offset": 23,
+            "value": "17"
+          },
+          {
+            "length": 4,
+            "name": "SrcIP",
+            "offset": 26,
+            "value": "192.168.100.2"
+          },
+          {
+            "length": 4,
+            "name": "DstIP",
+            "offset": 30,
+            "value": "192.168.100.1"
+          }
+        ],
+        "length": 20,
+        "name": "IPv4",
+        "offset": 14
+      },
+      {
+        "fields": [
+          {
+            "description": "ECMP entropy",
+            "length": 2,
+            "name": "SrcPort",
+            "offset": 34,
+            "value": "45177"
+          },
+          {
+            "description": "4789 = VXLAN",
+            "length": 2,
+            "name": "DstPort",
+            "offset": 36,
+            "value": "4789"
+          },
+          {
+            "length": 2,
+            "name": "Length",
+            "offset": 38,
+            "value": "114"
+          },
+          {
+            "length": 2,
+            "name": "Checksum",
+            "offset": 40,
+            "value": "0x0000"
+          }
+        ],
+        "length": 8,
+        "name": "UDP",
+        "offset": 34
+      },
+      {
+        "fields": [
+          {
+            "description": "I flag (bit 3) = VNI valid (RFC 7348)",
+            "length": 1,
+            "name": "Flags",
+            "offset": 42,
+            "value": "0x08"
+          },
+          {
+            "description": "Must be zero",
+            "length": 3,
+            "name": "Reserved",
+            "offset": 43,
+            "value": "0"
+          },
+          {
+            "description": "24-bit VXLAN Network Identifier",
+            "length": 3,
+            "name": "VNI",
+            "offset": 46,
+            "value": "100"
+          },
+          {
+            "description": "Must be zero",
+            "length": 1,
+            "name": "Reserved2",
+            "offset": 49,
+            "value": "0"
+          }
+        ],
+        "length": 8,
+        "name": "VXLAN",
+        "offset": 42
+      },
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 50,
+            "value": "02:00:0a:00:01:01"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 56,
+            "value": "02:00:0a:00:01:02"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 62,
+            "value": "0x0800"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 50
+      },
+      {
+        "fields": [
+          {
+            "description": "high nibble",
+            "length": 1,
+            "name": "Version",
+            "offset": 64,
+            "value": "4"
+          },
+          {
+            "description": "low nibble",
+            "length": 1,
+            "name": "IHL",
+            "offset": 64,
+            "value": "5"
+          },
+          {
+            "length": 2,
+            "name": "TotalLength",
+            "offset": 66,
+            "value": "84"
+          },
+          {
+            "length": 1,
+            "name": "TTL",
+            "offset": 72,
+            "value": "64"
+          },
+          {
+            "length": 1,
+            "name": "Protocol",
+            "offset": 73,
+            "value": "1"
+          },
+          {
+            "length": 4,
+            "name": "SrcIP",
+            "offset": 76,
+            "value": "10.0.0.2"
+          },
+          {
+            "length": 4,
+            "name": "DstIP",
+            "offset": 80,
+            "value": "10.0.0.1"
+          }
+        ],
+        "length": 20,
+        "name": "IPv4",
+        "offset": 64
+      },
+      {
+        "fields": [
+          {
+            "description": "ICMP type",
+            "length": 1,
+            "name": "Type",
+            "offset": 84,
+            "value": "0"
+          },
+          {
+            "length": 1,
+            "name": "Code",
+            "offset": 85,
+            "value": "0"
+          }
+        ],
+        "length": 8,
+        "name": "ICMPv4",
+        "offset": 84
+      },
+      {
+        "fields": null,
+        "length": 56,
+        "name": "Payload",
+        "offset": 92
+      }
+    ],
+    "length": 148,
+    "source": "pcap:verify-vxlan.pcap",
+    "summary": "VXLAN VNI=100 192.168.100.2\u2192192.168.100.1 ICMP 0",
+    "timestamp": "2026-08-06T09:13:16.911285Z",
+    "vni": 100
+  },
+  {
+    "hex": "0000000000000000000000000800450000869211400040115f01c0a86401c0a86402b07912b500720000080000000000c80002000b00010202000b000101080045000054a29e4000400184080a0000010a0000020800006accae00012c50746a00000000bd580e0000000000101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f3031323334353637",
+    "layers": [
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 0,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 6,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 12,
+            "value": "0x0800"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 0
+      },
+      {
+        "fields": [
+          {
+            "description": "high nibble",
+            "length": 1,
+            "name": "Version",
+            "offset": 14,
+            "value": "4"
+          },
+          {
+            "description": "low nibble",
+            "length": 1,
+            "name": "IHL",
+            "offset": 14,
+            "value": "5"
+          },
+          {
+            "length": 2,
+            "name": "TotalLength",
+            "offset": 16,
+            "value": "134"
+          },
+          {
+            "length": 1,
+            "name": "TTL",
+            "offset": 22,
+            "value": "64"
+          },
+          {
+            "length": 1,
+            "name": "Protocol",
+            "offset": 23,
+            "value": "17"
+          },
+          {
+            "length": 4,
+            "name": "SrcIP",
+            "offset": 26,
+            "value": "192.168.100.1"
+          },
+          {
+            "length": 4,
+            "name": "DstIP",
+            "offset": 30,
+            "value": "192.168.100.2"
+          }
+        ],
+        "length": 20,
+        "name": "IPv4",
+        "offset": 14
+      },
+      {
+        "fields": [
+          {
+            "description": "ECMP entropy",
+            "length": 2,
+            "name": "SrcPort",
+            "offset": 34,
+            "value": "45177"
+          },
+          {
+            "description": "4789 = VXLAN",
+            "length": 2,
+            "name": "DstPort",
+            "offset": 36,
+            "value": "4789"
+          },
+          {
+            "length": 2,
+            "name": "Length",
+            "offset": 38,
+            "value": "114"
+          },
+          {
+            "length": 2,
+            "name": "Checksum",
+            "offset": 40,
+            "value": "0x0000"
+          }
+        ],
+        "length": 8,
+        "name": "UDP",
+        "offset": 34
+      },
+      {
+        "fields": [
+          {
+            "description": "I flag (bit 3) = VNI valid (RFC 7348)",
+            "length": 1,
+            "name": "Flags",
+            "offset": 42,
+            "value": "0x08"
+          },
+          {
+            "description": "Must be zero",
+            "length": 3,
+            "name": "Reserved",
+            "offset": 43,
+            "value": "0"
+          },
+          {
+            "description": "24-bit VXLAN Network Identifier",
+            "length": 3,
+            "name": "VNI",
+            "offset": 46,
+            "value": "200"
+          },
+          {
+            "description": "Must be zero",
+            "length": 1,
+            "name": "Reserved2",
+            "offset": 49,
+            "value": "0"
+          }
+        ],
+        "length": 8,
+        "name": "VXLAN",
+        "offset": 42
+      },
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 50,
+            "value": "02:00:0b:00:01:02"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 56,
+            "value": "02:00:0b:00:01:01"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 62,
+            "value": "0x0800"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 50
+      },
+      {
+        "fields": [
+          {
+            "description": "high nibble",
+            "length": 1,
+            "name": "Version",
+            "offset": 64,
+            "value": "4"
+          },
+          {
+            "description": "low nibble",
+            "length": 1,
+            "name": "IHL",
+            "offset": 64,
+            "value": "5"
+          },
+          {
+            "length": 2,
+            "name": "TotalLength",
+            "offset": 66,
+            "value": "84"
+          },
+          {
+            "length": 1,
+            "name": "TTL",
+            "offset": 72,
+            "value": "64"
+          },
+          {
+            "length": 1,
+            "name": "Protocol",
+            "offset": 73,
+            "value": "1"
+          },
+          {
+            "length": 4,
+            "name": "SrcIP",
+            "offset": 76,
+            "value": "10.0.0.1"
+          },
+          {
+            "length": 4,
+            "name": "DstIP",
+            "offset": 80,
+            "value": "10.0.0.2"
+          }
+        ],
+        "length": 20,
+        "name": "IPv4",
+        "offset": 64
+      },
+      {
+        "fields": [
+          {
+            "description": "ICMP type",
+            "length": 1,
+            "name": "Type",
+            "offset": 84,
+            "value": "8"
+          },
+          {
+            "length": 1,
+            "name": "Code",
+            "offset": 85,
+            "value": "0"
+          }
+        ],
+        "length": 8,
+        "name": "ICMPv4",
+        "offset": 84
+      },
+      {
+        "fields": null,
+        "length": 56,
+        "name": "Payload",
+        "offset": 92
+      }
+    ],
+    "length": 148,
+    "source": "pcap:verify-vxlan.pcap",
+    "summary": "VXLAN VNI=200 192.168.100.1\u2192192.168.100.2 ICMP 8",
+    "timestamp": "2026-08-06T09:13:16.940464Z",
+    "vni": 200
+  },
+  {
+    "hex": "000000000000000000000000080045000086dee1400040111231c0a86402c0a86401b07912b500720000080000000000c80002000b00010102000b0001020800450000543b53000040012b540a0000020a0000010000086accae00012c50746a00000000bd580e0000000000101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f3031323334353637",
+    "layers": [
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 0,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 6,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 12,
+            "value": "0x0800"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 0
+      },
+      {
+        "fields": [
+          {
+            "description": "high nibble",
+            "length": 1,
+            "name": "Version",
+            "offset": 14,
+            "value": "4"
+          },
+          {
+            "description": "low nibble",
+            "length": 1,
+            "name": "IHL",
+            "offset": 14,
+            "value": "5"
+          },
+          {
+            "length": 2,
+            "name": "TotalLength",
+            "offset": 16,
+            "value": "134"
+          },
+          {
+            "length": 1,
+            "name": "TTL",
+            "offset": 22,
+            "value": "64"
+          },
+          {
+            "length": 1,
+            "name": "Protocol",
+            "offset": 23,
+            "value": "17"
+          },
+          {
+            "length": 4,
+            "name": "SrcIP",
+            "offset": 26,
+            "value": "192.168.100.2"
+          },
+          {
+            "length": 4,
+            "name": "DstIP",
+            "offset": 30,
+            "value": "192.168.100.1"
+          }
+        ],
+        "length": 20,
+        "name": "IPv4",
+        "offset": 14
+      },
+      {
+        "fields": [
+          {
+            "description": "ECMP entropy",
+            "length": 2,
+            "name": "SrcPort",
+            "offset": 34,
+            "value": "45177"
+          },
+          {
+            "description": "4789 = VXLAN",
+            "length": 2,
+            "name": "DstPort",
+            "offset": 36,
+            "value": "4789"
+          },
+          {
+            "length": 2,
+            "name": "Length",
+            "offset": 38,
+            "value": "114"
+          },
+          {
+            "length": 2,
+            "name": "Checksum",
+            "offset": 40,
+            "value": "0x0000"
+          }
+        ],
+        "length": 8,
+        "name": "UDP",
+        "offset": 34
+      },
+      {
+        "fields": [
+          {
+            "description": "I flag (bit 3) = VNI valid (RFC 7348)",
+            "length": 1,
+            "name": "Flags",
+            "offset": 42,
+            "value": "0x08"
+          },
+          {
+            "description": "Must be zero",
+            "length": 3,
+            "name": "Reserved",
+            "offset": 43,
+            "value": "0"
+          },
+          {
+            "description": "24-bit VXLAN Network Identifier",
+            "length": 3,
+            "name": "VNI",
+            "offset": 46,
+            "value": "200"
+          },
+          {
+            "description": "Must be zero",
+            "length": 1,
+            "name": "Reserved2",
+            "offset": 49,
+            "value": "0"
+          }
+        ],
+        "length": 8,
+        "name": "VXLAN",
+        "offset": 42
+      },
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 50,
+            "value": "02:00:0b:00:01:01"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 56,
+            "value": "02:00:0b:00:01:02"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 62,
+            "value": "0x0800"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 50
+      },
+      {
+        "fields": [
+          {
+            "description": "high nibble",
+            "length": 1,
+            "name": "Version",
+            "offset": 64,
+            "value": "4"
+          },
+          {
+            "description": "low nibble",
+            "length": 1,
+            "name": "IHL",
+            "offset": 64,
+            "value": "5"
+          },
+          {
+            "length": 2,
+            "name": "TotalLength",
+            "offset": 66,
+            "value": "84"
+          },
+          {
+            "length": 1,
+            "name": "TTL",
+            "offset": 72,
+            "value": "64"
+          },
+          {
+            "length": 1,
+            "name": "Protocol",
+            "offset": 73,
+            "value": "1"
+          },
+          {
+            "length": 4,
+            "name": "SrcIP",
+            "offset": 76,
+            "value": "10.0.0.2"
+          },
+          {
+            "length": 4,
+            "name": "DstIP",
+            "offset": 80,
+            "value": "10.0.0.1"
+          }
+        ],
+        "length": 20,
+        "name": "IPv4",
+        "offset": 64
+      },
+      {
+        "fields": [
+          {
+            "description": "ICMP type",
+            "length": 1,
+            "name": "Type",
+            "offset": 84,
+            "value": "0"
+          },
+          {
+            "length": 1,
+            "name": "Code",
+            "offset": 85,
+            "value": "0"
+          }
+        ],
+        "length": 8,
+        "name": "ICMPv4",
+        "offset": 84
+      },
+      {
+        "fields": null,
+        "length": 56,
+        "name": "Payload",
+        "offset": 92
+      }
+    ],
+    "length": 148,
+    "source": "pcap:verify-vxlan.pcap",
+    "summary": "VXLAN VNI=200 192.168.100.2\u2192192.168.100.1 ICMP 0",
+    "timestamp": "2026-08-06T09:13:16.940798Z",
+    "vni": 200
+  },
+  {
+    "hex": "000000000000000000000000080045000086922b400040115ee7c0a86401c0a86402b07912b500720000080000000000c80002000b00010202000b000101080045000054a2c84000400183de0a0000010a00000208004195ccae00022d50746a00000000872c020000000000101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f3031323334353637",
+    "layers": [
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 0,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 6,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 12,
+            "value": "0x0800"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 0
+      },
+      {
+        "fields": [
+          {
+            "description": "high nibble",
+            "length": 1,
+            "name": "Version",
+            "offset": 14,
+            "value": "4"
+          },
+          {
+            "description": "low nibble",
+            "length": 1,
+            "name": "IHL",
+            "offset": 14,
+            "value": "5"
+          },
+          {
+            "length": 2,
+            "name": "TotalLength",
+            "offset": 16,
+            "value": "134"
+          },
+          {
+            "length": 1,
+            "name": "TTL",
+            "offset": 22,
+            "value": "64"
+          },
+          {
+            "length": 1,
+            "name": "Protocol",
+            "offset": 23,
+            "value": "17"
+          },
+          {
+            "length": 4,
+            "name": "SrcIP",
+            "offset": 26,
+            "value": "192.168.100.1"
+          },
+          {
+            "length": 4,
+            "name": "DstIP",
+            "offset": 30,
+            "value": "192.168.100.2"
+          }
+        ],
+        "length": 20,
+        "name": "IPv4",
+        "offset": 14
+      },
+      {
+        "fields": [
+          {
+            "description": "ECMP entropy",
+            "length": 2,
+            "name": "SrcPort",
+            "offset": 34,
+            "value": "45177"
+          },
+          {
+            "description": "4789 = VXLAN",
+            "length": 2,
+            "name": "DstPort",
+            "offset": 36,
+            "value": "4789"
+          },
+          {
+            "length": 2,
+            "name": "Length",
+            "offset": 38,
+            "value": "114"
+          },
+          {
+            "length": 2,
+            "name": "Checksum",
+            "offset": 40,
+            "value": "0x0000"
+          }
+        ],
+        "length": 8,
+        "name": "UDP",
+        "offset": 34
+      },
+      {
+        "fields": [
+          {
+            "description": "I flag (bit 3) = VNI valid (RFC 7348)",
+            "length": 1,
+            "name": "Flags",
+            "offset": 42,
+            "value": "0x08"
+          },
+          {
+            "description": "Must be zero",
+            "length": 3,
+            "name": "Reserved",
+            "offset": 43,
+            "value": "0"
+          },
+          {
+            "description": "24-bit VXLAN Network Identifier",
+            "length": 3,
+            "name": "VNI",
+            "offset": 46,
+            "value": "200"
+          },
+          {
+            "description": "Must be zero",
+            "length": 1,
+            "name": "Reserved2",
+            "offset": 49,
+            "value": "0"
+          }
+        ],
+        "length": 8,
+        "name": "VXLAN",
+        "offset": 42
+      },
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 50,
+            "value": "02:00:0b:00:01:02"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 56,
+            "value": "02:00:0b:00:01:01"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 62,
+            "value": "0x0800"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 50
+      },
+      {
+        "fields": [
+          {
+            "description": "high nibble",
+            "length": 1,
+            "name": "Version",
+            "offset": 64,
+            "value": "4"
+          },
+          {
+            "description": "low nibble",
+            "length": 1,
+            "name": "IHL",
+            "offset": 64,
+            "value": "5"
+          },
+          {
+            "length": 2,
+            "name": "TotalLength",
+            "offset": 66,
+            "value": "84"
+          },
+          {
+            "length": 1,
+            "name": "TTL",
+            "offset": 72,
+            "value": "64"
+          },
+          {
+            "length": 1,
+            "name": "Protocol",
+            "offset": 73,
+            "value": "1"
+          },
+          {
+            "length": 4,
+            "name": "SrcIP",
+            "offset": 76,
+            "value": "10.0.0.1"
+          },
+          {
+            "length": 4,
+            "name": "DstIP",
+            "offset": 80,
+            "value": "10.0.0.2"
+          }
+        ],
+        "length": 20,
+        "name": "IPv4",
+        "offset": 64
+      },
+      {
+        "fields": [
+          {
+            "description": "ICMP type",
+            "length": 1,
+            "name": "Type",
+            "offset": 84,
+            "value": "8"
+          },
+          {
+            "length": 1,
+            "name": "Code",
+            "offset": 85,
+            "value": "0"
+          }
+        ],
+        "length": 8,
+        "name": "ICMPv4",
+        "offset": 84
+      },
+      {
+        "fields": null,
+        "length": 56,
+        "name": "Payload",
+        "offset": 92
+      }
+    ],
+    "length": 148,
+    "source": "pcap:verify-vxlan.pcap",
+    "summary": "VXLAN VNI=200 192.168.100.1\u2192192.168.100.2 ICMP 8",
+    "timestamp": "2026-08-06T09:13:17.143036Z",
+    "vni": 200
+  },
+  {
+    "hex": "000000000000000000000000080045000086df0e400040111204c0a86402c0a86401b07912b500720000080000000000c80002000b00010102000b0001020800450000543b7d000040012b2a0a0000020a00000100004995ccae00022d50746a00000000872c020000000000101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f3031323334353637",
+    "layers": [
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 0,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 6,
+            "value": "00:00:00:00:00:00"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 12,
+            "value": "0x0800"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 0
+      },
+      {
+        "fields": [
+          {
+            "description": "high nibble",
+            "length": 1,
+            "name": "Version",
+            "offset": 14,
+            "value": "4"
+          },
+          {
+            "description": "low nibble",
+            "length": 1,
+            "name": "IHL",
+            "offset": 14,
+            "value": "5"
+          },
+          {
+            "length": 2,
+            "name": "TotalLength",
+            "offset": 16,
+            "value": "134"
+          },
+          {
+            "length": 1,
+            "name": "TTL",
+            "offset": 22,
+            "value": "64"
+          },
+          {
+            "length": 1,
+            "name": "Protocol",
+            "offset": 23,
+            "value": "17"
+          },
+          {
+            "length": 4,
+            "name": "SrcIP",
+            "offset": 26,
+            "value": "192.168.100.2"
+          },
+          {
+            "length": 4,
+            "name": "DstIP",
+            "offset": 30,
+            "value": "192.168.100.1"
+          }
+        ],
+        "length": 20,
+        "name": "IPv4",
+        "offset": 14
+      },
+      {
+        "fields": [
+          {
+            "description": "ECMP entropy",
+            "length": 2,
+            "name": "SrcPort",
+            "offset": 34,
+            "value": "45177"
+          },
+          {
+            "description": "4789 = VXLAN",
+            "length": 2,
+            "name": "DstPort",
+            "offset": 36,
+            "value": "4789"
+          },
+          {
+            "length": 2,
+            "name": "Length",
+            "offset": 38,
+            "value": "114"
+          },
+          {
+            "length": 2,
+            "name": "Checksum",
+            "offset": 40,
+            "value": "0x0000"
+          }
+        ],
+        "length": 8,
+        "name": "UDP",
+        "offset": 34
+      },
+      {
+        "fields": [
+          {
+            "description": "I flag (bit 3) = VNI valid (RFC 7348)",
+            "length": 1,
+            "name": "Flags",
+            "offset": 42,
+            "value": "0x08"
+          },
+          {
+            "description": "Must be zero",
+            "length": 3,
+            "name": "Reserved",
+            "offset": 43,
+            "value": "0"
+          },
+          {
+            "description": "24-bit VXLAN Network Identifier",
+            "length": 3,
+            "name": "VNI",
+            "offset": 46,
+            "value": "200"
+          },
+          {
+            "description": "Must be zero",
+            "length": 1,
+            "name": "Reserved2",
+            "offset": 49,
+            "value": "0"
+          }
+        ],
+        "length": 8,
+        "name": "VXLAN",
+        "offset": 42
+      },
+      {
+        "fields": [
+          {
+            "length": 6,
+            "name": "DstMAC",
+            "offset": 50,
+            "value": "02:00:0b:00:01:01"
+          },
+          {
+            "length": 6,
+            "name": "SrcMAC",
+            "offset": 56,
+            "value": "02:00:0b:00:01:02"
+          },
+          {
+            "length": 2,
+            "name": "EtherType",
+            "offset": 62,
+            "value": "0x0800"
+          }
+        ],
+        "length": 14,
+        "name": "Ethernet",
+        "offset": 50
+      },
+      {
+        "fields": [
+          {
+            "description": "high nibble",
+            "length": 1,
+            "name": "Version",
+            "offset": 64,
+            "value": "4"
+          },
+          {
+            "description": "low nibble",
+            "length": 1,
+            "name": "IHL",
+            "offset": 64,
+            "value": "5"
+          },
+          {
+            "length": 2,
+            "name": "TotalLength",
+            "offset": 66,
+            "value": "84"
+          },
+          {
+            "length": 1,
+            "name": "TTL",
+            "offset": 72,
+            "value": "64"
+          },
+          {
+            "length": 1,
+            "name": "Protocol",
+            "offset": 73,
+            "value": "1"
+          },
+          {
+            "length": 4,
+            "name": "SrcIP",
+            "offset": 76,
+            "value": "10.0.0.2"
+          },
+          {
+            "length": 4,
+            "name": "DstIP",
+            "offset": 80,
+            "value": "10.0.0.1"
+          }
+        ],
+        "length": 20,
+        "name": "IPv4",
+        "offset": 64
+      },
+      {
+        "fields": [
+          {
+            "description": "ICMP type",
+            "length": 1,
+            "name": "Type",
+            "offset": 84,
+            "value": "0"
+          },
+          {
+            "length": 1,
+            "name": "Code",
+            "offset": 85,
+            "value": "0"
+          }
+        ],
+        "length": 8,
+        "name": "ICMPv4",
+        "offset": 84
+      },
+      {
+        "fields": null,
+        "length": 56,
+        "name": "Payload",
+        "offset": 92
+      }
+    ],
+    "length": 148,
+    "source": "pcap:verify-vxlan.pcap",
+    "summary": "VXLAN VNI=200 192.168.100.2\u2192192.168.100.1 ICMP 0",
+    "timestamp": "2026-08-06T09:13:17.143377Z",
+    "vni": 200
+  }
+]

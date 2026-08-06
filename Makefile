@@ -1,4 +1,4 @@
-.PHONY: help deps up down verify web bench build-server build-web clean
+.PHONY: help deps up down verify web bench build-server build-web clean test-libvxlan up-fwd verify-fwd
 
 ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 export OVERLAY_LAB_ROOT := $(ROOT)
@@ -18,8 +18,12 @@ down: ## Tear down lab cleanly
 verify: ## Run connectivity / isolation / VXLAN capture checks
 	@bash $(ROOT)/lab/verify.sh
 
-build-server: ## Build Go observation server
-	@cd $(ROOT)/server && go build -o overlay-lab-server ./cmd/server
+test-libvxlan: ## Build and test datapath/libvxlan
+	@$(MAKE) -C $(ROOT)/datapath/libvxlan test
+
+build-server: test-libvxlan ## Build Go observation server (links libvxlan)
+	@$(MAKE) -C $(ROOT)/datapath/libvxlan libvxlan.a
+	@cd $(ROOT)/server && CGO_ENABLED=1 go build -o overlay-lab-server ./cmd/server
 
 build-web: ## Build React frontend
 	@cd $(ROOT)/web && npm run build
@@ -30,6 +34,13 @@ web: build-server ## Start observation console (API + static UI)
 bench: ## Run kernel vs DPDK software-PMD benchmarks
 	@bash $(ROOT)/bench/run.sh
 
+up-fwd: ## Bring up vxlanfwd (DPDK) datapath mode
+	@bash $(ROOT)/lab/up-fwd.sh
+
+verify-fwd: ## Verify vxlanfwd datapath mode
+	@bash $(ROOT)/lab/verify-fwd.sh
+
 clean: down ## Remove build artifacts
 	@rm -f $(ROOT)/server/overlay-lab-server
 	@rm -rf $(ROOT)/web/dist
+	@$(MAKE) -C $(ROOT)/datapath/libvxlan clean

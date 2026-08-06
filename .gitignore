@@ -52,3 +52,12 @@ bench/*.svg.bak
 # Env
 .env
 .env.*
+datapath/libvxlan/fuzz/fuzz_parse
+datapath/libvxlan/fuzz/corpus/
+datapath/libvxlan/tests/test_parse
+datapath/libvxlan/tests/test_build
+datapath/libvxlan/tests/test_roundtrip
+datapath/libvxlan/*.a
+datapath/libvxlan/src/*.o
+datapath/vxlanfwd/vxlanfwd
+
