@@ -1,0 +1,43 @@
+# Binaries
+server/overlay-lab-server
+server/bin/
+*.exe
+*.test
+*.out
+
+# Go
+server/vendor/
+**/__debug_bin*
+
+# Node / frontend
+web/node_modules/
+web/dist/
+web/.vite/
+*.local
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Lab runtime / captures (keep sample pcaps under captures/)
+*.log
+lab/.runtime/
+bench/raw/*.tmp
+bench/raw/*.png
+!bench/raw/.gitkeep
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# Perf / flamegraphs intermediates
+bench/perf.data*
+bench/*.svg.bak
+
+# Env
+.env
+.env.*

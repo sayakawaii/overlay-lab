@@ -1,0 +1,36 @@
+# overlay-lab
+
+A hands-on lab for data-center network virtualization: multi-tenant VXLAN overlays with overlapping address spaces, running on a real Open vSwitch datapath over a single physical link — plus a web console that visualizes the live topology, flow tables, and byte-level packet encapsulation captured from the wire. Includes kernel-datapath vs. DPDK throughput and latency benchmarks.
+
+## Quick start
+
+```bash
+make deps          # install OvS and lab tools (sudo)
+make up && make verify
+make web           # Phase 2+: observation console
+```
+
+## What this is / is not
+
+**Is:** a reproducible multi-tenant VXLAN lab on real Open vSwitch, with live observability and honest benchmarks.
+
+**Is not:** a production SDN controller, an OvS replacement, or a Kubernetes CNI plugin.
+
+## Phases
+
+| Tag | Contents |
+|---|---|
+| `v0.1-datapath` | Declarative topology, VXLAN `key=flow`, verify script |
+| `v0.2-console` | Live topology, OpenFlow vs datapath flows, byte inspector |
+| `v0.3-bench` | Kernel datapath vs OVS-DPDK (software PMD on WSL2) |
+
+## Docs
+
+- [Architecture](docs/architecture.md)
+- [VXLAN frame walkthrough](docs/vxlan-frame-walkthrough.md)
+- [Gotchas](docs/gotchas.md)
+- [Benchmarks](docs/benchmarks.md)
+
+## License
+
+MIT (or as otherwise noted once published).

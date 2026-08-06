@@ -1,0 +1,47 @@
+# Declarative topology for overlay-lab (same-host dual VTEP).
+# Change this file, then: make down && make up && make verify
+
+underlay:
+  mtu: 1550
+  udp_port: 4789
+  subnet: "192.168.100.0/24"
+  bridge: br-underlay
+  hosts:
+    - name: h1
+      ip: "192.168.100.1"
+      bridge: br-h1
+      vtep_if: vtep-h1
+      vxlan_port: vxlan-h1
+    - name: h2
+      ip: "192.168.100.2"
+      bridge: br-h2
+      vtep_if: vtep-h2
+      vxlan_port: vxlan-h2
+
+overlay:
+  mtu: 1450
+  subnet: "10.0.0.0/24"
+
+tenants:
+  - name: tenant-a
+    vni: 100
+    workloads:
+      - name: a1
+        host: h1
+        ip: "10.0.0.1/24"
+        mac: "02:00:0a:00:01:01"
+      - name: a2
+        host: h2
+        ip: "10.0.0.2/24"
+        mac: "02:00:0a:00:01:02"
+  - name: tenant-b
+    vni: 200
+    workloads:
+      - name: b1
+        host: h1
+        ip: "10.0.0.1/24"
+        mac: "02:00:0b:00:01:01"
+      - name: b2
+        host: h2
+        ip: "10.0.0.2/24"
+        mac: "02:00:0b:00:01:02"
