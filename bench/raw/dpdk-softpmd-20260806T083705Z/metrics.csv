@@ -1,0 +1,2 @@
+metric,value,unit,notes
+dpdk_init,0,bool,dpdk_initialized!=true under WSL2; keeping kernel datapath numbers as primary

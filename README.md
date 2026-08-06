@@ -31,7 +31,15 @@ Open http://127.0.0.1:8080 — topology, OpenFlow vs datapath flows, and the byt
 - [Architecture](docs/architecture.md)
 - [VXLAN frame walkthrough](docs/vxlan-frame-walkthrough.md)
 - [Gotchas](docs/gotchas.md)
-- [Benchmarks](docs/benchmarks.md)
+- [Benchmarks](docs/benchmarks.md) — WSL2 kernel numbers + honest DPDK probe; cloud hardware target listed for Phase 3b
+
+## Benchmarks (quick)
+
+```bash
+make up && make bench
+```
+
+Results land in `bench/raw/` and are summarized in `docs/benchmarks.md`. Software-PMD / WSL2 numbers are labeled as such — never as hardware offload.
 
 ## License
 

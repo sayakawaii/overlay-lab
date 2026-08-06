@@ -1,0 +1,2 @@
+perf script empty on this host (common under WSL2 without full PMU).
+CPU mpstat + iperf3/netperf numbers above remain the primary evidence.

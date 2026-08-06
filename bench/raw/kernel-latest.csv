@@ -1,0 +1,4 @@
+metric,value,unit,notes
+throughput_tcp,3288.383,Mbps,iperf3 10s ns-a1->ns-a2 VXLAN VNI100
+latency_tcp_rr_mean,0.0835,ms,netperf TCP_RR mean≈1/trans_rate (11973.37 trans/s)
+cpu_busy_avg,18.38,percent,mpstat during iperf3

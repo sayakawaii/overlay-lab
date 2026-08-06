@@ -1,11 +1,22 @@
 #!/usr/bin/env bash
-# Phase 3 entrypoint — see bench/ scripts once Phase 3 is implemented.
+# Phase 3 entry — kernel datapath now; DPDK software-PMD when available.
 set -euo pipefail
 ROOT="${OVERLAY_LAB_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
-echo "bench: Phase 3 not fully wired yet. Looking for ${ROOT}/bench/run-kernel.sh"
-if [[ -x "${ROOT}/bench/run-kernel.sh" ]]; then
-  bash "${ROOT}/bench/run-kernel.sh"
-else
-  echo "Stub: implement Phase 3 benchmarks here." >&2
-  exit 1
+export OVERLAY_LAB_ROOT="${ROOT}"
+
+echo "==> ensuring lab is up"
+bash "${ROOT}/lab/up.sh"
+
+echo "==> kernel datapath benchmarks"
+bash "${ROOT}/bench/run-kernel.sh"
+
+if [[ -x "${ROOT}/bench/run-dpdk-softpmd.sh" ]]; then
+  echo "==> DPDK software-PMD attempt"
+  bash "${ROOT}/bench/run-dpdk-softpmd.sh" || {
+    echo "WARN: DPDK software-PMD path failed (expected on some WSL2 setups); see docs/benchmarks.md"
+  }
 fi
+
+echo "==> writing summary into docs/benchmarks.md extras"
+bash "${ROOT}/bench/summarize.sh" || true
+echo "bench: done"

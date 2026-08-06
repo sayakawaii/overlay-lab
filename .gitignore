@@ -24,8 +24,19 @@ __pycache__/
 *.log
 lab/.runtime/
 bench/raw/*.tmp
-bench/raw/*.png
+bench/raw/**/perf.data
+bench/raw/**/perf.data.*
+!bench/raw/**/*.csv
+!bench/raw/**/env.txt
+!bench/raw/**/flame-ascii.txt
+!bench/raw/**/*.json
 !bench/raw/.gitkeep
+!bench/raw/**/netperf*.txt
+!bench/raw/**/mpstat.txt
+!bench/raw/**/apt.err
+!bench/raw/**/port.err
+!bench/raw/**/perf.script.err
+
 
 # OS / editor
 .DS_Store
