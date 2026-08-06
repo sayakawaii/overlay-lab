@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Placeholder until Phase 2 wires the console.
+# Start observation console (needs privileges for netns ping + pcap).
 set -euo pipefail
 ROOT="${OVERLAY_LAB_ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}"
 BIN="${ROOT}/server/overlay-lab-server"
@@ -10,10 +10,18 @@ if [[ ! -x "${BIN}" ]]; then
   exit 1
 fi
 
-if [[ ! -d "${WEB_DIST}" ]]; then
-  echo "web dist missing; run: make build-web (Phase 2)" >&2
-  echo "Starting API-only on :8080..."
-  exec "${BIN}" -addr :8080 -static ""
+STATIC_ARGS=()
+if [[ -d "${WEB_DIST}" ]]; then
+  STATIC_ARGS=(-static "${WEB_DIST}")
+else
+  echo "web dist missing; API-only mode (run make build-web for UI)"
 fi
 
-exec "${BIN}" -addr :8080 -static "${WEB_DIST}"
+run() {
+  exec "${BIN}" -addr :8080 -root "${ROOT}" "${STATIC_ARGS[@]}"
+}
+
+if [[ "${EUID}" -ne 0 ]]; then
+  exec sudo -E OVERLAY_LAB_ROOT="${ROOT}" bash "$0" "$@"
+fi
+run

@@ -7,8 +7,10 @@ A hands-on lab for data-center network virtualization: multi-tenant VXLAN overla
 ```bash
 make deps          # install OvS and lab tools (sudo)
 make up && make verify
-make web           # Phase 2+: observation console
+make web           # observation console on :8080 (sudo; serves API + UI)
 ```
+
+Open http://127.0.0.1:8080 — topology, OpenFlow vs datapath flows, and the byte-level VXLAN inspector all read **live** state (or real pcaps under `captures/`).
 
 ## What this is / is not
 

@@ -24,8 +24,9 @@ apt-get install -y -qq \
   ethtool \
   tshark \
   sysstat \
+  libpcap-dev \
   linux-tools-generic \
-  || apt-get install -y -qq openvswitch-switch openvswitch-common tcpdump iperf3 jq python3 python3-yaml iproute2 sysstat
+  || apt-get install -y -qq openvswitch-switch openvswitch-common tcpdump iperf3 jq python3 python3-yaml iproute2 sysstat libpcap-dev
 
 # Optional latency tools (best-effort)
 apt-get install -y -qq netperf 2>/dev/null || true
