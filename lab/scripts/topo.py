@@ -119,6 +119,29 @@ def main() -> int:
         print(f"{name}-in")
         return 0
 
+    if cmd == "vxlanfwd-conf":
+        host = sys.argv[3] if len(sys.argv) > 3 else "h1"
+        hosts = {h["name"]: h for h in topo["underlay"]["hosts"]}
+        if host not in hosts:
+            return 1
+        me = hosts[host]
+        peer = next(h for n, h in hosts.items() if n != host)
+        print("port,0,tenant")
+        print("port,1,underlay")
+        print(f"local_ip,{me['ip']}")
+        local_mac = "02:00:64:00:00:01" if host == "h1" else "02:00:64:00:00:02"
+        peer_mac = "02:00:64:00:00:02" if host == "h1" else "02:00:64:00:00:01"
+        print(f"local_mac,{local_mac}")
+        print("burst,32")
+        print(f"stats,/run/overlay-lab/vxlanfwd-{host}-stats.json")
+        for t in topo["tenants"]:
+            for w in t["workloads"]:
+                if w["host"] == host:
+                    print(f"member,{w['mac']},{t['vni']}")
+                else:
+                    print(f"fdb,{w['mac']},{t['vni']},{peer['ip']},{peer_mac}")
+        return 0
+
     print(f"unknown command: {cmd}", file=sys.stderr)
     return 2
 

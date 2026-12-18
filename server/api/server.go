@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"log"
 	"net/http"
+	"os"
 	"path/filepath"
 	"sync"
 	"time"
@@ -43,6 +44,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("/api/capture/pcaps", s.handleListPCAPs)
 	mux.HandleFunc("/api/capture/pcap", s.handleReadPCAP)
 	mux.HandleFunc("/api/ws/flows", s.handleWSFlows)
+	mux.HandleFunc("/api/datapath/stats", s.handleDatapathStats)
 	return mux
 }
 
@@ -161,6 +163,33 @@ func (s *Server) handleReadPCAP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, 200, pkts)
+}
+
+func (s *Server) handleDatapathStats(w http.ResponseWriter, r *http.Request) {
+	paths := []string{
+		"/run/overlay-lab/vxlanfwd-h1-stats.json",
+		"/run/overlay-lab/vxlanfwd-h2-stats.json",
+	}
+	out := map[string]any{}
+	for _, p := range paths {
+		b, err := os.ReadFile(p)
+		if err != nil {
+			continue
+		}
+		var v any
+		if json.Unmarshal(b, &v) == nil {
+			out[filepath.Base(p)] = v
+		}
+	}
+	if len(out) == 0 {
+		writeJSON(w, 200, map[string]any{
+			"available": false,
+			"note":      "no vxlanfwd stats yet — run make up-fwd",
+		})
+		return
+	}
+	out["available"] = true
+	writeJSON(w, 200, out)
 }
 
 func (s *Server) handleWSFlows(w http.ResponseWriter, r *http.Request) {

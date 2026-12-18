@@ -30,9 +30,14 @@ for br in br-h1 br-h2 br-underlay; do
 done
 
 echo "==> destroying leftover underlay interfaces"
-for ifc in vtep-h1 vtep-h2; do
+for ifc in vtep-h1 vtep-h2 vfwd-t-h1 vfwd-t-h2 vfwd-u-h1 vfwd-u-h2; do
   ip link del "${ifc}" 2>/dev/null || true
 done
+for br in br-underlay br-t-h1 br-t-h2; do
+  ip link del "${br}" 2>/dev/null || true
+done
+pkill -f 'datapath/vxlanfwd/vxlanfwd' 2>/dev/null || true
+rm -f /run/overlay-lab/vxlanfwd-*.pid 2>/dev/null || true
 
 # Clean any leftover ns from previous runs
 while read -r ns; do

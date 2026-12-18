@@ -3,6 +3,12 @@ import './App.css'
 
 type Tab = 'topology' | 'flows' | 'inspector'
 
+type DatapathStats = {
+  available?: boolean
+  note?: string
+  [key: string]: unknown
+}
+
 type Topology = {
   bridges: { name: string; ports: { name: string; type?: string; ofport?: number; options?: Record<string, string> }[] }[]
   netns: string[]
@@ -38,7 +44,7 @@ export default function App() {
       <header className="header">
         <div>
           <h1>overlay-lab</h1>
-          <p className="sub">Live OvS / VXLAN console — no mock data</p>
+          <p className="sub">C libvxlan decoder · OvS / vxlanfwd console — no mock data</p>
         </div>
         <nav>
           {([
@@ -63,12 +69,16 @@ export default function App() {
 
 function TopologyView() {
   const [topo, setTopo] = useState<Topology | null>(null)
+  const [stats, setStats] = useState<DatapathStats | null>(null)
   const [err, setErr] = useState('')
 
   const refresh = useCallback(() => {
     getJSON<Topology>('/api/topology')
       .then(setTopo)
       .catch((e) => setErr(String(e)))
+    getJSON<DatapathStats>('/api/datapath/stats')
+      .then(setStats)
+      .catch(() => setStats(null))
   }, [])
 
   useEffect(() => {
@@ -80,6 +90,9 @@ function TopologyView() {
   const workloads = topo?.workloads ?? []
   const left = workloads.filter((w) => w.host === 'h1')
   const right = workloads.filter((w) => w.host === 'h2')
+  const fwdFiles = stats
+    ? Object.entries(stats).filter(([k]) => k.startsWith('vxlanfwd-') && k.endsWith('.json'))
+    : []
 
   return (
     <section className="panel">
@@ -88,6 +101,13 @@ function TopologyView() {
         <button onClick={refresh}>Refresh</button>
       </div>
       {err && <p className="error">{err}</p>}
+      <div className="fwd-stats">
+        <strong>vxlanfwd stats</strong>
+        {!stats?.available && <span className="muted"> — {String(stats?.note ?? 'unavailable')}</span>}
+        {fwdFiles.map(([name, val]) => (
+          <pre key={name} className="log">{name}: {JSON.stringify(val)}</pre>
+        ))}
+      </div>
       <svg className="topo-svg" viewBox="0 0 900 320" role="img" aria-label="Live overlay topology">
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">

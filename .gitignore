@@ -60,4 +60,5 @@ datapath/libvxlan/tests/test_roundtrip
 datapath/libvxlan/*.a
 datapath/libvxlan/src/*.o
 datapath/vxlanfwd/vxlanfwd
+datapath/vxlanfwd/*.o
 
